@@ -9,7 +9,7 @@ import java.util.Scanner;
 
 
 class Main {
-    // for keyboard operations
+    
     static Scanner sc = new Scanner(System.in);
     static String name;
     static int rollNumber;
@@ -30,11 +30,11 @@ class Main {
 
             switch (choice) {
                 case 1 -> {
-                    // ask number of student
+                   
                     System.out.println("How many students you wanna register");
                     nOfStud = Integer.parseInt(sc.nextLine());
 
-                    // read them from keyboard
+                   
                     for (int i = 0; i < nOfStud; i++) {
                         System.out.print("Enter student name ");
                         name = sc.nextLine();
@@ -48,7 +48,7 @@ class Main {
                         Student s = new Student(name, rollNumber, marks);
                         arrStudent.add(s);
 
-                        // saving to a file
+                       
                         try {
                             BufferedWriter writer = new BufferedWriter(new FileWriter(FILE_NAME, true));
                             writer.write(s.getStudName() + "," + s.getStudRollNumber() + "," + s.getStudMarks());
@@ -58,7 +58,7 @@ class Main {
                             System.out.println(e);
                         }
 
-                        // try to read our students
+                       
                         if (i == (nOfStud - 1)) {
                             System.out.println("\t==Preview==");
                             for (int a = 0; a < arrStudent.size(); a++) {
@@ -85,10 +85,10 @@ class Main {
                     }
                 }
                 default -> {
-                    // Handle other menu choices or exit
+                    
                 }
             }
-        } while (choice != 0); // Adjust exit condition to match your menu
+        } while (choice != 0); /
     }
 
     static void displayAppTitle() {
